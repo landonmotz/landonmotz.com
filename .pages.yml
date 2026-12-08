@@ -1,0 +1,145 @@
+# Pages CMS settings. This decides what shows up in the editor at app.pagescms.org.
+# Docs: https://pagescms.org/docs/configuration/
+
+media:
+  input: images
+  output: /images
+
+content:
+  - name: posts
+    label: Writing
+    type: collection
+    path: content/posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: Summary
+        description: One line. Shows in link previews.
+        type: text
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: draft
+        label: Draft
+        description: Drafts stay off the site, but anyone can still read them in the public repo.
+        type: boolean
+        default: false
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: work
+    label: Work
+    type: collection
+    path: content/work
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        description: Only the year shows on the site. Newest work is listed first.
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: Summary
+        description: One or two sentences under the title.
+        type: text
+      - name: role
+        label: Role
+        description: For example "Design, build" or "Project lead".
+        type: string
+      - name: tools
+        label: Tools
+        type: string
+      - name: link
+        label: Link
+        description: Optional. A live site or repo.
+        type: string
+      - name: image
+        label: Cover image
+        type: image
+      - name: image_alt
+        label: Cover image description
+        description: Describes the image for screen readers.
+        type: string
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Case study
+        type: rich-text
+
+  - name: about
+    label: About page
+    type: file
+    path: content/pages/about.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: photo
+        label: Photo
+        description: Optional. Shown as a circle above your bio.
+        type: image
+      - name: body
+        label: Bio
+        type: rich-text
+
+  - name: site
+    label: Site settings
+    type: file
+    path: content/site.yml
+    fields:
+      - name: name
+        label: Your name
+        type: string
+      - name: tagline
+        label: Tagline
+        description: Used in search results and link previews.
+        type: string
+      - name: intro
+        label: Home page intro
+        type: text
+      - name: email
+        label: Email
+        description: Optional. Adds an Email link to the footer.
+        type: string
+      - name: links
+        label: Footer links
+        description: Links with no URL are hidden.
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: url
+            type: string
