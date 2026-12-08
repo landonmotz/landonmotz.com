@@ -1,9 +1,11 @@
 name: Landon Motz
 tagline: IT work, projects and notes from North Carolina.
-intro: I run IT for a company in Charlotte, North Carolina. Microsoft 365, Intune, networks, and the people who depend on them. This is where I keep my work and my notes.
-email: ""
+intro: >-
+  I run IT for a company in Charlotte, North Carolina. Microsoft 365, Intune,
+  networks, and the people who depend on them. This is where I keep my work and
+  my notes.
 links:
   - label: GitHub
     url: https://github.com/landonmotz
   - label: LinkedIn
-    url: ""
+    url: https://www.linkedin.com/in/landonmotz
